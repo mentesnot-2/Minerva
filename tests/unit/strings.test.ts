@@ -1,0 +1,2 @@
+import { describe,expect,it } from "vitest"; import { initials,pluralize,truncate } from "../../src/lib/strings";
+describe("strings",()=>{it("pluralizes counts",()=>{expect(pluralize(1,"source")).toBe("1 source");expect(pluralize(2,"source")).toBe("2 sources");});it("builds two-letter initials",()=>expect(initials("Amara B. Kebede")).toBe("AB"));it("truncates with an ellipsis",()=>expect(truncate("evidence review",8)).toBe("evidenc…"));});
