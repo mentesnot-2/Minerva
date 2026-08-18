@@ -1,0 +1,2 @@
+import { Button } from "../../components/Button";
+export function DashboardHero() { return <section className="hero"><div><p className="eyebrow">Research operations</p><h1>Turn evidence into<br /><em>clear decisions.</em></h1><p className="hero-copy">A calm workspace for complex work—collect signals, challenge assumptions, and keep every decision connected to the evidence behind it.</p></div><Button>Start a project <span aria-hidden="true">↗</span></Button></section>; }
