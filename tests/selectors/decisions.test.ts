@@ -1,0 +1,2 @@
+import { describe,expect,it } from "vitest"; import { decisions } from "../../src/data/decisions"; import { decisionsNeedingReview,evidenceCoverage,filterDecisions } from "../../src/selectors/decisions";
+describe("decision selectors",()=>{it("returns review work",()=>expect(decisionsNeedingReview(decisions).map(item=>item.status)).toEqual(["review"]));it("counts linked evidence",()=>expect(evidenceCoverage(decisions[0])).toBe(2));it("searches rationale text",()=>expect(filterDecisions(decisions,"package names")).toHaveLength(1));});
