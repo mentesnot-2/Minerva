@@ -1,0 +1,2 @@
+import { describe,expect,it } from "vitest"; import { events } from "../../src/data/events"; import { eventsByDay,upcomingEvents } from "../../src/selectors/events";
+describe("event selectors",()=>{it("groups calendar days",()=>expect(eventsByDay(events).size).toBeGreaterThan(1));it("orders upcoming events chronologically",()=>{const result=upcomingEvents(events,new Date("2026-08-18T00:00:00+03:00"));expect(result[0].startsAt<=result.at(-1)!.startsAt).toBe(true);});});
