@@ -1,0 +1,2 @@
+import { describe,expect,it } from "vitest"; import { metrics } from "../../src/data/metrics"; import { latestMetricValue,metricDelta,previousMetricValue } from "../../src/selectors/metrics";
+describe("metric selectors",()=>{const metric=metrics[0];it("reads the current and previous points",()=>{expect(latestMetricValue(metric)).toBe(17);expect(previousMetricValue(metric)).toBe(18);});it("calculates signed deltas",()=>expect(metricDelta(metric)).toBe(-1));});
