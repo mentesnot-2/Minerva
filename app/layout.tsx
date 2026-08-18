@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { AppShell } from "../src/components/AppShell";
 import "./globals.css";
 
 const geist = Geist({ variable: "--font-sans", subsets: ["latin"] });
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body className={`${geist.variable} ${mono.variable} ${serif.variable}`}>{children}</body>
+      <body className={`${geist.variable} ${mono.variable} ${serif.variable}`}><AppShell>{children}</AppShell></body>
     </html>
   );
 }
