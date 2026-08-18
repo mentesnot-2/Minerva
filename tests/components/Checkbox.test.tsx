@@ -1,0 +1,2 @@
+import { render,screen } from "@testing-library/react"; import userEvent from "@testing-library/user-event"; import { describe,expect,it } from "vitest"; import { Checkbox } from "../../src/components/Checkbox";
+describe("Checkbox",()=>{it("associates its visible label",async()=>{render(<Checkbox label="Include archived" />);const input=screen.getByRole("checkbox",{name:"Include archived"});await userEvent.click(input);expect(input).toBeChecked();});});
