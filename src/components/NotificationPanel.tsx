@@ -1,0 +1,4 @@
+"use client";
+import { notifications } from "../data/notifications";
+import { formatDate } from "../lib/format";
+export function NotificationPanel({ open, onClose }: { open:boolean; onClose:() => void }) { return <div className={`drawer${open ? " open" : ""}`} aria-hidden={!open}><button className="drawer-backdrop" type="button" onClick={onClose} aria-label="Close notifications" /><aside className="drawer-panel" aria-label="Notifications"><header><div><p className="eyebrow">Inbox</p><h2>Notifications</h2></div><button type="button" className="icon-button" onClick={onClose} aria-label="Close notifications">×</button></header><div className="notice-list">{notifications.map((item) => <article key={item.id} className={item.read ? "read" : ""}><span className="notice-dot" aria-label={item.read ? "Read" : "Unread"} /><div><strong>{item.title}</strong><p>{item.message}</p><small>{formatDate(item.createdAt)}</small></div></article>)}</div></aside></div>; }
