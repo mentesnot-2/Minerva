@@ -1,0 +1,2 @@
+import { describe,expect,it } from "vitest"; import { readJson,writeJson } from "../../src/lib/storage";
+describe("JSON storage",()=>{it("round trips values",()=>{writeJson(localStorage,"prefs",{theme:"light"});expect(readJson(localStorage,"prefs",{})).toEqual({theme:"light"});});it("falls back for corrupt JSON",()=>{localStorage.setItem("bad","{");expect(readJson(localStorage,"bad",42)).toBe(42);});});
