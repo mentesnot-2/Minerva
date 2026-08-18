@@ -1,0 +1,2 @@
+import { act,renderHook } from "@testing-library/react"; import { describe,expect,it } from "vitest"; import { useSelection } from "../../src/hooks/useSelection";
+describe("useSelection",()=>{it("preserves stable IDs while toggling",()=>{const {result}=renderHook(()=>useSelection(["atlas"]));expect(result.current.isSelected("atlas")).toBe(true);act(()=>result.current.toggle("orchid"));expect([...result.current.selected]).toEqual(["atlas","orchid"]);act(()=>result.current.clear());expect(result.current.selected.size).toBe(0);});});
