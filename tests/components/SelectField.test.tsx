@@ -1,0 +1,2 @@
+import { render,screen } from "@testing-library/react"; import userEvent from "@testing-library/user-event"; import { describe,expect,it } from "vitest"; import { SelectField } from "../../src/components/SelectField";
+describe("SelectField",()=>{it("renders selectable named options",async()=>{render(<SelectField label="Digest" options={[{value:"daily",label:"Daily"},{value:"weekly",label:"Weekly"}]} />);const select=screen.getByRole("combobox",{name:"Digest"});await userEvent.selectOptions(select,"weekly");expect(select).toHaveValue("weekly");});});
