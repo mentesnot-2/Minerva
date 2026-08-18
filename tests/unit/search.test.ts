@@ -1,0 +1,2 @@
+import { describe,expect,it } from "vitest"; import { searchBy } from "../../src/lib/search";
+describe("searchBy",()=>{const items=[{name:"Atlas evidence review"},{name:"Pricing study"}];it("returns all items for a blank query",()=>expect(searchBy(items,"",item=>item.name)).toHaveLength(2));it("matches every search token",()=>expect(searchBy(items,"atlas review",item=>item.name)).toEqual([items[0]]));});
