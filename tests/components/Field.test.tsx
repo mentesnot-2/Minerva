@@ -1,0 +1,2 @@
+import { render,screen } from "@testing-library/react"; import { describe,expect,it } from "vitest"; import { Field } from "../../src/components/Field";
+describe("Field",()=>{it("connects validation details",()=>{render(<Field label="Project title" error="Project title is required" />);const input=screen.getByRole("textbox",{name:"Project title"});expect(input).toHaveAccessibleDescription("Project title is required");expect(input).toHaveAttribute("aria-invalid","true");});});
