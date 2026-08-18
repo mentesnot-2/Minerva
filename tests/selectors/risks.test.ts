@@ -1,0 +1,2 @@
+import { describe,expect,it } from "vitest"; import { risks } from "../../src/data/risks"; import { criticalRisks,rankedRisks,risksForProject } from "../../src/selectors/risks"; import { riskScore } from "../../src/lib/risk";
+describe("risk selectors",()=>{it("ranks highest exposure first",()=>expect(riskScore(rankedRisks(risks)[0])).toBe(20));it("identifies critical items",()=>expect(criticalRisks(risks)).toHaveLength(1));it("scopes by project",()=>expect(risksForProject(risks,"project-atlas")[0].projectId).toBe("project-atlas"));});
