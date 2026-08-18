@@ -1,0 +1,1 @@
+export function Skeleton({ lines = 3 }: { lines?: number }) { return <div className="skeleton" aria-label="Loading" role="status">{Array.from({ length:lines },(_,index) => <span key={index} style={{ width:index === lines - 1 ? "66%" : "100%" }} />)}</div>; }
