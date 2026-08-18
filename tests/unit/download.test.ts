@@ -1,0 +1,2 @@
+import { describe,expect,it,vi } from "vitest"; import { downloadText } from "../../src/lib/download";
+describe("downloadText",()=>{it("creates and revokes a temporary URL",()=>{const create=vi.spyOn(URL,"createObjectURL").mockReturnValue("blob:test");const revoke=vi.spyOn(URL,"revokeObjectURL").mockImplementation(()=>undefined);vi.spyOn(HTMLAnchorElement.prototype,"click").mockImplementation(()=>undefined);downloadText("evidence.csv","body","text/csv");expect(create).toHaveBeenCalledOnce();expect(revoke).toHaveBeenCalledWith("blob:test");});});
