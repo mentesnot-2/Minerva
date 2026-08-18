@@ -1,0 +1,2 @@
+import { act,renderHook } from "@testing-library/react"; import { describe,expect,it } from "vitest"; import { useToggle } from "../../src/hooks/useToggle";
+describe("useToggle",()=>{it("uses functional updates for repeated toggles",()=>{const {result}=renderHook(()=>useToggle(false));act(()=>{result.current[1]();result.current[1]();});expect(result.current[0]).toBe(false);act(()=>result.current[1]());expect(result.current[0]).toBe(true);});});
