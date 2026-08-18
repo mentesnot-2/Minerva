@@ -1,0 +1,2 @@
+import type { TextareaHTMLAttributes } from "react";
+export function TextareaField({ label, hint, id, ...props }: TextareaHTMLAttributes<HTMLTextAreaElement> & { label:string; hint?:string }) { const fieldId=id ?? `field-${label.toLowerCase().replace(/\s+/g,"-")}`; return <label className="field" htmlFor={fieldId}><span>{label}</span><textarea id={fieldId} {...props} />{hint && <small>{hint}</small>}</label>; }
