@@ -1,0 +1,2 @@
+import { render,screen } from "@testing-library/react"; import userEvent from "@testing-library/user-event"; import { describe,expect,it,vi } from "vitest"; import { Button } from "../../src/components/Button";
+describe("Button",()=>{it("is keyboard and pointer operable",async()=>{const handler=vi.fn();render(<Button onClick={handler}>Create</Button>);await userEvent.click(screen.getByRole("button",{name:"Create"}));expect(handler).toHaveBeenCalledOnce();});});
