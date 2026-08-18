@@ -1,0 +1,2 @@
+import { render,screen } from "@testing-library/react"; import { describe,expect,it } from "vitest"; import { StatCard } from "../../src/components/StatCard";
+describe("StatCard",()=>{it("shows a value with explanatory context",()=>{render(<StatCard label="Active projects" value="4" detail="Across four streams" />);expect(screen.getByText("4")).toBeVisible();expect(screen.getByText("Across four streams")).toBeVisible();});});
