@@ -1,0 +1,4 @@
+import type { Metric } from "../../domain/metric";
+import { latestMetricValue } from "../../selectors/metrics";
+import { Card } from "../../components/Card";
+export function MetricChart({ metric }: { metric:Metric }) { const max=Math.max(...metric.values.map((item) => item.value),1); return <Card className="metric-card"><header><div><span>{metric.label}</span><strong>{latestMetricValue(metric)}{metric.unit === "percent" ? "%" : ""}</strong></div><small className={`trend trend-${metric.trend}`}>{metric.change > 0 ? "+" : ""}{metric.change}%</small></header><div className="bar-chart" aria-label={`${metric.label} over six months`}>{metric.values.map((point) => <span key={point.date} style={{ height:`${Math.max(8,(point.value/max)*100)}%` }} title={`${point.date}: ${point.value}`} />)}</div></Card>; }
