@@ -1,0 +1,2 @@
+import { act,renderHook } from "@testing-library/react"; import { describe,expect,it } from "vitest"; import { usePagination } from "../../src/hooks/usePagination";
+describe("usePagination",()=>{it("moves through bounded pages",()=>{const {result}=renderHook(()=>usePagination([1,2,3,4,5],2));expect(result.current.items).toEqual([1,2]);act(()=>result.current.next());expect(result.current.items).toEqual([3,4]);act(()=>result.current.setPage(99));expect(result.current.page).toBe(3);});});
