@@ -1,0 +1,2 @@
+import { renderHook } from "@testing-library/react"; import { describe,expect,it } from "vitest"; import { usePrevious } from "../../src/hooks/usePrevious";
+describe("usePrevious",()=>{it("retains the prior rendered value",()=>{const {result,rerender}=renderHook(({value})=>usePrevious(value),{initialProps:{value:"first"}});expect(result.current).toBeUndefined();rerender({value:"second"});expect(result.current).toBe("first");});});
