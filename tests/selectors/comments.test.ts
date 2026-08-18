@@ -1,0 +1,2 @@
+import { describe,expect,it } from "vitest"; import { comments } from "../../src/data/comments"; import { commentsFor,unresolvedComments } from "../../src/selectors/comments";
+describe("comment selectors",()=>{it("returns entity discussions",()=>expect(commentsFor(comments,"evidence-01")).toHaveLength(1));it("removes resolved threads",()=>expect(unresolvedComments(comments).every(item=>!item.resolved)).toBe(true));});
