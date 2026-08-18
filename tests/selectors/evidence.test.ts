@@ -1,0 +1,2 @@
+import { describe,expect,it } from "vitest"; import { evidence } from "../../src/data/evidence"; import { evidenceForProject,filterEvidence } from "../../src/selectors/evidence";
+describe("evidence selectors",()=>{it("combines kind and strength filters",()=>expect(filterEvidence(evidence,"",{kinds:["survey"],strengths:["strong"]})).toHaveLength(1));it("scopes evidence to a project",()=>expect(evidenceForProject(evidence,"project-atlas").every(item=>item.projectId==="project-atlas")).toBe(true));});
