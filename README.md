@@ -1,100 +1,73 @@
-# vinext-starter
+# Minerva
 
-A clean full-stack starter running on
-[vinext](https://github.com/cloudflare/vinext), with optional Cloudflare D1 and
-Drizzle support.
+Minerva is a substantial React research-operations workspace for turning evidence into accountable decisions. It models a realistic product portfolio: projects, source evidence, decision records, planning, risk, operational analytics, team capacity, notifications, preferences, and help content all share one typed domain model.
 
-## Prerequisites
+## Product areas
 
-- Node.js `>=22.13.0`
+- Portfolio overview with project health, progress, and team activity
+- Project explorer and project-specific evidence, task, decision, and risk context
+- Searchable evidence library with method and strength filters
+- Decision register with ownership, evidence coverage, and review dates
+- Multi-column planning board with task priority and assignee context
+- Research operations analytics and ranked portfolio risks
+- Team workload, notification inbox, workspace settings, and keyboard help
+- Accessible navigation, modal search, live regions, semantic status, focus styles, and reduced-motion support
 
-## Quick Start
+## Runtime contract
+
+- Node.js 20.19 or newer within the Node 20 release line
+- npm with the committed `package-lock.json`
+- React 19 and TypeScript
+- Vitest and Testing Library for self-contained tests
+- vinext/Vite for the application build
+
+Install dependencies from the frozen lockfile:
 
 ```bash
-npm install
+npm ci
+```
+
+Start the development server:
+
+```bash
 npm run dev
+```
+
+## Verification
+
+All checks are local and require no credentials, private services, databases, or machine-specific files.
+
+```bash
+npm test
+npm run lint
+npm run typecheck
 npm run build
 ```
 
-This starter does not use `wrangler.jsonc`.
+The test suite is intentionally layered:
 
-## Included Shape
+- Core tests cover deterministic formatting, filtering, sorting, permissions, validation, dates, and exports.
+- Selector tests cover cross-entity product behavior such as project scoping, evidence coverage, task workload, risk ranking, and dashboard summaries.
+- Component tests cover labels, semantic state, keyboard-operable controls, progress announcements, and validation descriptions.
+- Hook tests cover functional updates, cleanup-oriented state helpers, selection identity, pagination boundaries, and local preferences.
 
-- edit site code under `app/`
-- `.openai/hosting.json` declares optional Sites D1 and R2 bindings
-- `vite.config.ts` simulates declared bindings for local development
-- `db/schema.ts` starts intentionally empty
-- `examples/d1/` contains an optional D1 example surface
-- `drizzle.config.ts` supports local migration generation when needed
+## Architecture
 
-## Workspace Auth Headers
-
-Signed-in visitors receive both `oai-authenticated-user-id` and `oai-authenticated-user-email`. Private Sites require every visitor to sign in; public Sites may also have anonymous visitors, for whom neither header is present.
-
-The user ID is stable for the same user on the same Site and different across Sites. Email and name are intended for display or contact purposes.
-
-SIWC-authenticated workspace sites may also receive
-`oai-authenticated-user-full-name` when the user's SIWC profile has a non-empty
-`name` claim. The full-name value is percent-encoded UTF-8 and is accompanied by
-`oai-authenticated-user-full-name-encoding: percent-encoded-utf-8`.
-
-Treat the full name as optional and fall back to email when it is absent:
-
-```tsx
-import { headers } from "next/headers";
-
-export default async function Home() {
-  const requestHeaders = await headers();
-  const userId = requestHeaders.get("oai-authenticated-user-id");
-  const email = requestHeaders.get("oai-authenticated-user-email");
-  const encodedFullName = requestHeaders.get("oai-authenticated-user-full-name");
-  const fullName =
-    encodedFullName &&
-    requestHeaders.get("oai-authenticated-user-full-name-encoding") ===
-      "percent-encoded-utf-8"
-      ? decodeURIComponent(encodedFullName)
-      : null;
-
-  const displayName = fullName ?? email;
-  // ...
-}
+```text
+app/                 Routes, root layout, and global design system
+src/domain/          Typed product entities
+src/data/            Deterministic, cross-linked development records
+src/lib/             Framework-independent helpers
+src/selectors/       Derived domain queries
+src/hooks/           Reusable client behavior
+src/components/      Accessible UI primitives and application shell
+src/features/        Product-area compositions
+tests/               Vitest, Testing Library, and rendered-output checks
+worker/              Cloudflare-compatible vinext entry point
 ```
 
-## Optional Dispatch-Owned ChatGPT Sign-In
+Domain data is deterministic so the repository can be installed and tested offline after npm dependencies are available. Client persistence is limited to device-local preferences; no secret or external service is required.
 
-Import the ready-to-use helpers from `app/chatgpt-auth.ts` when the site needs
-optional or required ChatGPT sign-in:
+## Contribution discipline
 
-- Use `getChatGPTUser()` for optional signed-in UI.
-- Use `requireChatGPTUser(returnTo)` for server-rendered pages that should send
-  anonymous visitors through Sign in with ChatGPT.
-- Use `chatGPTSignInPath(returnTo)` and `chatGPTSignOutPath(returnTo)` for
-  browser links or actions.
-- Pass a same-origin relative `returnTo` path for the destination after sign-in
-  or sign-out. The helper validates and safely encodes it.
-- Mark protected pages with `export const dynamic = "force-dynamic"` because
-  they depend on per-request identity headers.
-
-Dispatch owns `/signin-with-chatgpt`, `/signout-with-chatgpt`, `/callback`, the
-OAuth cookies, and identity header injection. Do not implement app routes for
-those reserved paths. Routes that do not import and call the helper remain
-anonymous-compatible.
-
-SIWC establishes identity only; it does not prove workspace membership. Use the
-Sites hosting platform's access policy controls for workspace-wide restrictions,
-or enforce explicit server-side membership or allowlist checks.
-
-Use SIWC for account pages, user-specific dashboards, saved records, and write
-actions tied to the current ChatGPT user. Leave public content anonymous.
-
-## Useful Commands
-
-- `npm run dev`: start local development
-- `npm run build`: verify the vinext build output
-- `npm test`: build the starter and verify its rendered loading skeleton
-- `npm run db:generate`: generate Drizzle migrations after schema changes
-
-## Learn More
-
-- [vinext Documentation](https://github.com/cloudflare/vinext)
-- [Drizzle D1 Guide](https://orm.drizzle.team/docs/get-started/d1-new)
+Keep product changes focused. Run tests, lint, type checking, and the production build before proposing a patch. Do not commit secrets, generated output, dependency directories, or local environment files. Preserve semantic controls, visible labels, keyboard behavior, focus visibility, and non-color status cues when changing interactions.
