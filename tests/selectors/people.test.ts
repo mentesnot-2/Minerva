@@ -1,0 +1,2 @@
+import { describe,expect,it } from "vitest"; import { people } from "../../src/data/people"; import { activePeople,peopleByIds,personById } from "../../src/selectors/people";
+describe("people selectors",()=>{it("sorts active members by name",()=>expect(activePeople(people)[0].name).toBe("Amara Kebede"));it("preserves source order for ID sets",()=>expect(peopleByIds(people,["person-noah","person-amara"]).map(item=>item.id)).toEqual(["person-amara","person-noah"]));it("handles missing IDs",()=>expect(personById(people,"missing")).toBeUndefined());});
