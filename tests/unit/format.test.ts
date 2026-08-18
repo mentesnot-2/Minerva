@@ -1,0 +1,2 @@
+import { describe,expect,it } from "vitest"; import { formatCompactNumber,formatPercent,formatRelativeDays } from "../../src/lib/format";
+describe("formatters",()=>{it("compacts large values",()=>expect(formatCompactNumber(1200)).toMatch(/1\.2K/i));it("rounds percentages",()=>expect(formatPercent(72.4)).toBe("72%"));it("formats relative days",()=>expect(formatRelativeDays(-1)).toBe("yesterday"));});
