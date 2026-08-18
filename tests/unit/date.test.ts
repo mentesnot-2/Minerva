@@ -1,0 +1,2 @@
+import { describe,expect,it } from "vitest"; import { differenceInDays,isOverdue,startOfDay } from "../../src/lib/date";
+describe("dates",()=>{it("normalizes time",()=>expect(startOfDay("2026-08-18T18:00:00").getHours()).toBe(0));it("finds calendar day differences",()=>expect(differenceInDays("2026-08-20","2026-08-18")).toBe(2));it("only marks past due dates overdue",()=>expect(isOverdue("2026-08-17",new Date("2026-08-18"))).toBe(true));});
