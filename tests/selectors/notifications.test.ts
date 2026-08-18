@@ -1,0 +1,2 @@
+import { describe,expect,it } from "vitest"; import { notifications } from "../../src/data/notifications"; import { notificationsFor,unreadCount } from "../../src/selectors/notifications";
+describe("notification selectors",()=>{it("sorts a recipient inbox newest first",()=>{const result=notificationsFor(notifications,"person-amara");expect(result[0].createdAt>=result[1].createdAt).toBe(true);});it("counts only unread recipient items",()=>expect(unreadCount(notifications,"person-amara")).toBe(3));});
