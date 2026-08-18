@@ -7,8 +7,8 @@ test("build emits a production application shell", async () => {
   assert.match(html,/<html lang="en">/i);
   assert.match(html,/<title>Overview · Minerva<\/title>/i);
   assert.match(html,/id="root"/i);
-  assert.match(html,/src="\/assets\/[^\"]+\.js"/i);
-  assert.match(html,/href="\/assets\/[^\"]+\.css"/i);
+  assert.match(html,/src="\/assets\/[^"]+\.js"/i);
+  assert.match(html,/href="\/assets\/[^"]+\.css"/i);
   assert.doesNotMatch(html,/codex-preview|react-loading-skeleton|Your site is taking shape/i);
 });
 
