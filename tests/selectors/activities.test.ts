@@ -1,0 +1,2 @@
+import { describe,expect,it } from "vitest"; import { activities } from "../../src/data/activities"; import { activitiesForObject,recentActivities } from "../../src/selectors/activities";
+describe("activity selectors",()=>{it("limits the recent feed",()=>expect(recentActivities(activities,2)).toHaveLength(2));it("finds an object history",()=>expect(activitiesForObject(activities,"project-atlas")[0].objectId).toBe("project-atlas"));});
