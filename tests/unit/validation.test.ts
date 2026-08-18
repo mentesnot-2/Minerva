@@ -1,0 +1,2 @@
+import { describe,expect,it } from "vitest"; import { required,validEmail } from "../../src/lib/validation";
+describe("validation",()=>{it("rejects whitespace-only required fields",()=>expect(required("  ","Title")).toEqual({valid:false,message:"Title is required"}));it("recognizes complete email addresses",()=>{expect(validEmail("amara@example.com").valid).toBe(true);expect(validEmail("amara@").valid).toBe(false);});});
