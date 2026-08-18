@@ -1,0 +1,2 @@
+import { describe,expect,it } from "vitest"; import { decisions } from "../../src/data/decisions"; import { evidence } from "../../src/data/evidence"; import { projects } from "../../src/data/projects"; import { tasks } from "../../src/data/tasks"; import { dashboardSummary } from "../../src/selectors/dashboard";
+describe("dashboard summary",()=>{it("derives operational counts from source records",()=>expect(dashboardSummary(projects,tasks,evidence,decisions)).toEqual({activeProjects:4,openTasks:5,evidenceCount:5,pendingDecisions:3}));});
