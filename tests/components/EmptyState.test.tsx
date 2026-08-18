@@ -1,0 +1,2 @@
+import { render,screen } from "@testing-library/react"; import { describe,expect,it } from "vitest"; import { EmptyState } from "../../src/components/EmptyState";
+describe("EmptyState",()=>{it("announces a clear recovery message",()=>{render(<EmptyState title="No evidence" description="Remove a filter." />);expect(screen.getByRole("heading",{name:"No evidence"})).toBeVisible();expect(screen.getByText("Remove a filter.")).toBeVisible();});});
