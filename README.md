@@ -19,7 +19,7 @@ Minerva is a substantial React research-operations workspace for turning evidenc
 - npm with the committed `package-lock.json`
 - React 19 and TypeScript
 - Vitest and Testing Library for self-contained tests
-- vinext/Vite for the application build
+- Vite 8 and React Router for the application build and client routing
 
 Install dependencies from the frozen lockfile:
 
@@ -54,7 +54,8 @@ The test suite is intentionally layered:
 ## Architecture
 
 ```text
-app/                 Routes, root layout, and global design system
+app/                 Global design system
+src/pages/           Route-level application screens
 src/domain/          Typed product entities
 src/data/            Deterministic, cross-linked development records
 src/lib/             Framework-independent helpers
@@ -63,7 +64,7 @@ src/hooks/           Reusable client behavior
 src/components/      Accessible UI primitives and application shell
 src/features/        Product-area compositions
 tests/               Vitest, Testing Library, and rendered-output checks
-worker/              Cloudflare-compatible vinext entry point
+index.html            Production application document
 ```
 
 Domain data is deterministic so the repository can be installed and tested offline after npm dependencies are available. Client persistence is limited to device-local preferences; no secret or external service is required.
