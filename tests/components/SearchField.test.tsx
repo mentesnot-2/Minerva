@@ -1,0 +1,2 @@
+import { render,screen } from "@testing-library/react"; import userEvent from "@testing-library/user-event"; import { describe,expect,it } from "vitest"; import { SearchField } from "../../src/components/SearchField";
+describe("SearchField",()=>{it("renders a labeled search input",async()=>{render(<SearchField />);const input=screen.getByRole("searchbox",{name:"Search"});await userEvent.type(input,"atlas");expect(input).toHaveValue("atlas");});});
